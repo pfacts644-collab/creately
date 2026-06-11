@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Caption Writer — Creately</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #F7F5F0;
+  --white: #FFFFFF;
+  --ink: #0D0D0D;
+  --ink-2: #3A3A3A;
+  --ink-3: #7A7A7A;
+  --border: #E2DFD8;
+  --accent: #5B4FE8;
+  --accent-2: #7B6FF0;
+  --accent-light: #ECEAFD;
+  --accent-dark: #3D33B8;
+  --green: #1A9E6A;
+  --green-light: #E2F5EC;
+  --pink: #E8538A;
+  --pink-light: #FDEEF4;
+  --amber: #D97706;
+  --amber-light: #FEF3C7;
+  --r: 14px;
+  --r-sm: 9px;
+  --r-xs: 6px;
+  --shadow: 0 2px 20px rgba(0,0,0,0.06);
+  --shadow-hover: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(247,245,240,0.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 5vw; height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 20px;
+  color: var(--ink); text-decoration: none; letter-spacing: -0.8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.logo-mark {
+  width: 28px; height: 28px; background: var(--accent); border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-mark svg { width: 14px; height: 14px; }
+.logo span { color: var(--accent); }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.nav-pill {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.3px;
+  background: var(--accent); color: #fff;
+  padding: 5px 14px; border-radius: 100px;
+  display: flex; align-items: center; gap: 5px;
+}
+.nav-pill .dot-live {
+  width: 6px; height: 6px; background: #6EE7B7; border-radius: 50%;
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+.nav-back {
+  font-size: 13px; font-weight: 500; color: var(--ink-3);
+  text-decoration: none; display: flex; align-items: center; gap: 5px;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--ink); }
+
+/* ─── HERO ─── */
+.hero {
+  padding: 64px 5vw 48px;
+  max-width: 1140px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--accent-light); color: var(--accent);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 100px; margin-bottom: 20px;
+  border: 1px solid rgba(91,79,232,0.2);
+  animation: fadeUp 0.5s ease both;
+}
+.hero-badge svg { width: 12px; height: 12px; }
+.hero-h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 900; letter-spacing: -2.5px;
+  line-height: 1.0; color: var(--ink);
+  margin-bottom: 18px;
+  animation: fadeUp 0.5s 0.1s ease both;
+}
+.hero-h1 .accent-word {
+  color: var(--accent); position: relative; display: inline-block;
+}
+.hero-h1 .accent-word::after {
+  content: ''; position: absolute; bottom: 2px; left: 0; right: 0; height: 3px;
+  background: var(--accent); border-radius: 2px; opacity: 0.3;
+}
+.hero-sub {
+  font-size: 16px; color: var(--ink-3); max-width: 420px;
+  line-height: 1.65; margin-bottom: 28px;
+  animation: fadeUp 0.5s 0.2s ease both;
+}
+.hero-stats { display: flex; gap: 24px; animation: fadeUp 0.5s 0.3s ease both; }
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.stat-num { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; }
+.stat-label { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+.stat-divider { width: 1px; background: var(--border); align-self: stretch; }
+.hero-right { animation: fadeUp 0.5s 0.15s ease both; }
+.hero-preview {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 18px; padding: 20px; box-shadow: var(--shadow);
+}
+.preview-platform-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.preview-platform-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.preview-platform-name { font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.preview-caption-lines { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.preview-line { height: 11px; border-radius: 100px; background: #E8E5DE; }
+.preview-line.w100 { width: 100%; } .preview-line.w80 { width: 80%; } .preview-line.w65 { width: 65%; } .preview-line.w90 { width: 90%; }
+.preview-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.preview-tag { height: 22px; border-radius: 100px; background: var(--accent-light); }
+.preview-tag.t1 { width: 60px; } .preview-tag.t2 { width: 80px; } .preview-tag.t3 { width: 50px; } .preview-tag.t4 { width: 70px; }
+.preview-shimmer .preview-line,
+.preview-shimmer .preview-tag {
+  background: linear-gradient(90deg, #EDE9E1 25%, #F4F1EA 50%, #EDE9E1 75%);
+  background-size: 200% 100%; animation: shimmer 1.6s infinite;
+}
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* ─── MAIN CONTENT ─── */
+.content {
+  max-width: 1140px; margin: 0 auto;
+  padding: 0 5vw 80px;
+  display: grid; grid-template-columns: 480px 1fr; gap: 28px; align-items: start;
+}
+
+/* ─── INPUT PANEL ─── */
+.input-panel {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+  animation: fadeUp 0.5s 0.25s ease both;
+}
+.panel-header {
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.panel-title {
+  font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700;
+  color: var(--ink); letter-spacing: -0.2px;
+  display: flex; align-items: center; gap: 8px;
+}
+.panel-title-icon {
+  width: 28px; height: 28px; background: var(--accent-light);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+}
+.panel-title-icon svg { width: 14px; height: 14px; color: var(--accent); }
+.panel-step { font-size: 11px; font-weight: 700; color: var(--ink-3); letter-spacing: 0.5px; text-transform: uppercase; }
+.panel-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 22px; }
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label {
+  font-size: 12px; font-weight: 700; color: var(--ink-2);
+  letter-spacing: 0.3px; text-transform: uppercase;
+  display: flex; align-items: center; gap: 6px;
+}
+.required-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.optional-badge {
+  font-size: 10px; font-weight: 600; color: var(--ink-3);
+  background: var(--bg); border: 1px solid var(--border);
+  padding: 2px 7px; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.3px;
+}
+.field textarea, .field input {
+  width: 100%; font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px; color: var(--ink);
+  background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: var(--r-sm); padding: 11px 14px;
+  transition: border-color 0.15s, box-shadow 0.15s; outline: none; resize: none;
+}
+.field textarea:focus, .field input:focus {
+  border-color: var(--accent); box-shadow: 0 0 0 3px rgba(91,79,232,0.1); background: var(--white);
+}
+.field textarea::placeholder, .field input::placeholder { color: #B8B4AC; }
+.field textarea { line-height: 1.65; }
+.char-row { display: flex; align-items: center; justify-content: space-between; }
+.char-hint { font-size: 11px; color: var(--ink-3); }
+.char-count { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+.char-count.warn { color: var(--pink); }
+
+.platform-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.ptab {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 10px 6px 8px;
+  background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: var(--r-sm); cursor: pointer;
+  transition: all 0.15s; font-size: 11px; font-weight: 600; color: var(--ink-3); text-align: center;
+}
+.ptab:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.ptab.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(91,79,232,0.25); }
+.ptab-icon { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+.ptab.active .ptab-icon { background: rgba(255,255,255,0.2); }
+.ptab:not(.active) .ptab-icon { background: var(--white); border: 1px solid var(--border); }
+
+.vibe-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+.vibe {
+  padding: 7px 14px; border-radius: 100px;
+  background: var(--bg); border: 1.5px solid var(--border);
+  font-size: 13px; font-weight: 500; color: var(--ink-2);
+  cursor: pointer; transition: all 0.15s; user-select: none;
+}
+.vibe:hover { border-color: var(--accent); color: var(--accent); }
+.vibe.active { background: var(--accent-light); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+
+.count-row { display: flex; align-items: center; gap: 10px; }
+.count-btns { display: flex; border: 1.5px solid var(--border); border-radius: var(--r-sm); overflow: hidden; }
+.count-btn {
+  width: 36px; height: 34px; background: var(--bg); border: none;
+  font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700;
+  color: var(--ink-2); cursor: pointer; transition: all 0.1s;
+  display: flex; align-items: center; justify-content: center;
+}
+.count-btn:hover { background: var(--accent-light); color: var(--accent); }
+.count-val {
+  min-width: 36px; height: 34px; background: var(--white);
+  border-left: 1.5px solid var(--border); border-right: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: var(--ink);
+}
+
+.btn-generate {
+  width: 100%; background: var(--ink); color: #fff;
+  font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 800;
+  padding: 15px 24px; border-radius: var(--r-sm); border: none; cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.15s, background 0.15s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  letter-spacing: -0.3px; box-shadow: 0 4px 16px rgba(13,13,13,0.2);
+}
+.btn-generate:hover { background: var(--accent); box-shadow: 0 6px 24px rgba(91,79,232,0.35); transform: translateY(-1px); }
+.btn-generate:active { transform: scale(0.99) translateY(0); }
+.btn-generate:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; background: var(--ink); }
+.btn-generate .btn-icon { display: flex; align-items: center; }
+
+/* ─── OUTPUT PANEL ─── */
+.output-panel {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+  position: sticky; top: 76px;
+  animation: fadeUp 0.5s 0.35s ease both;
+}
+.output-head {
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.output-title {
+  font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700;
+  color: var(--ink); display: flex; align-items: center; gap: 8px;
+}
+.output-title-icon {
+  width: 28px; height: 28px; background: var(--green-light);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+}
+.output-title-icon svg { width: 14px; height: 14px; color: var(--green); }
+.output-badge {
+  font-size: 11px; font-weight: 700; background: var(--green-light);
+  color: var(--green); padding: 4px 12px; border-radius: 100px; transition: all 0.3s;
+}
+.output-badge.hidden { opacity: 0; }
+
+.empty-state { padding: 56px 24px; text-align: center; }
+.empty-icon { width: 56px; height: 56px; background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.empty-h { font-family: 'Outfit', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.empty-p { font-size: 13px; color: var(--ink-3); max-width: 230px; margin: 0 auto; line-height: 1.55; }
+.empty-hint {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 20px; padding: 10px 20px;
+  background: var(--accent-light); border-radius: 100px;
+  font-size: 12px; font-weight: 600; color: var(--accent);
+  width: fit-content; margin-left: auto; margin-right: auto;
+}
+
+.loading-state { padding: 20px; display: none; flex-direction: column; gap: 14px; }
+.loading-state.show { display: flex; }
+.skel-card { border: 1.5px solid var(--border); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 9px; }
+.skel-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.skeleton { background: linear-gradient(90deg, #EDEBE4 25%, #F5F2EB 50%, #EDEBE4 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 100px; }
+.skel-label { height: 10px; width: 60px; }
+.skel-line { height: 12px; }
+.w100 { width: 100%; } .w90 { width: 90%; } .w75 { width: 75%; } .w60 { width: 60%; } .w45 { width: 45%; }
+
+.error-state { padding: 20px; display: none; }
+.error-state.show { display: block; }
+.error-box {
+  background: #FFF5F5; border: 1.5px solid #FECACA;
+  border-radius: var(--r-sm); padding: 14px 16px;
+  font-size: 13px; color: #DC2626; display: flex; align-items: flex-start; gap: 10px;
+}
+.error-box svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
+
+.captions-list { padding: 16px; display: none; flex-direction: column; gap: 10px; max-height: 72vh; overflow-y: auto; }
+.captions-list.show { display: flex; }
+.captions-list::-webkit-scrollbar { width: 4px; }
+.captions-list::-webkit-scrollbar-track { background: transparent; }
+.captions-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.caption-card {
+  border: 1.5px solid var(--border); border-radius: var(--r);
+  overflow: hidden; transition: all 0.2s; animation: fadeUp 0.35s ease both;
+}
+.caption-card:hover { border-color: #C4C0B8; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+.caption-card-top { padding: 14px 16px; }
+.caption-num-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.caption-num {
+  font-size: 10px; font-weight: 800; color: var(--ink-3);
+  letter-spacing: 1.2px; text-transform: uppercase;
+  background: var(--bg); padding: 3px 9px; border-radius: 100px; border: 1px solid var(--border);
+}
+.caption-text { font-size: 13.5px; color: var(--ink); line-height: 1.75; white-space: pre-wrap; word-break: break-word; }
+.caption-card-bottom {
+  padding: 10px 16px; background: var(--bg); border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.caption-meta { display: flex; align-items: center; gap: 10px; }
+.caption-chars { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+.caption-over { font-size: 11px; color: var(--pink); font-weight: 700; }
+.caption-actions { display: flex; gap: 6px; }
+.btn-sm {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: var(--r-xs); padding: 5px 12px;
+  font-size: 11px; font-weight: 700; color: var(--ink-2);
+  cursor: pointer; font-family: 'Space Grotesk', sans-serif;
+  transition: all 0.15s; display: flex; align-items: center; gap: 5px;
+}
+.btn-sm:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.btn-sm.copied { border-color: var(--green); color: var(--green); background: var(--green-light); }
+.btn-sm.saved { border-color: var(--pink); color: var(--pink); background: var(--pink-light); }
+.btn-sm svg { width: 11px; height: 11px; }
+
+.saved-section { padding: 0 16px 16px; display: none; }
+.saved-section.show { display: block; }
+.saved-divider { border: none; border-top: 1px dashed var(--border); margin: 4px 0 12px; }
+.saved-label {
+  font-size: 11px; font-weight: 700; color: var(--ink-3);
+  letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.saved-label svg { width: 11px; height: 11px; }
+.saved-list { display: flex; flex-direction: column; gap: 6px; }
+.saved-item {
+  background: var(--pink-light); border: 1px solid rgba(232,83,138,0.2);
+  border-radius: var(--r-xs); padding: 8px 12px;
+  font-size: 12px; color: var(--ink-2); line-height: 1.55;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+}
+.saved-item-text { flex: 1; }
+.saved-remove { background: none; border: none; cursor: pointer; color: var(--ink-3); padding: 0; font-size: 14px; line-height: 1; transition: color 0.1s; flex-shrink: 0; }
+.saved-remove:hover { color: var(--pink); }
+
+/* ─── FEATURES STRIP ─── */
+.features-strip { max-width: 1140px; margin: 0 auto 28px; padding: 0 5vw; animation: fadeUp 0.5s 0.2s ease both; }
+.features-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.feat-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--r); padding: 16px;
+  display: flex; align-items: flex-start; gap: 12px; transition: all 0.2s;
+}
+.feat-card:hover { box-shadow: var(--shadow-hover); border-color: #D0CCC4; transform: translateY(-2px); }
+.feat-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.feat-icon svg { width: 16px; height: 16px; }
+.feat-icon.purple { background: var(--accent-light); color: var(--accent); }
+.feat-icon.green { background: var(--green-light); color: var(--green); }
+.feat-icon.pink { background: var(--pink-light); color: var(--pink); }
+.feat-icon.amber { background: var(--amber-light); color: var(--amber); }
+.feat-text h4 { font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.feat-text p { font-size: 12px; color: var(--ink-3); line-height: 1.45; }
+
+/* ─── TIPS ─── */
+.tips-section { max-width: 1140px; margin: 28px auto 0; padding: 0 5vw; animation: fadeUp 0.5s 0.45s ease both; }
+.tips-inner { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); padding: 24px 28px; }
+.tips-header { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+.tips-header h3 { font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); }
+.tips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.tip-item { display: flex; gap: 10px; align-items: flex-start; }
+.tip-num { width: 20px; height: 20px; border-radius: 5px; background: var(--accent-light); font-size: 10px; font-weight: 800; color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.tip-text { font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; padding: 40px 5vw 32px; }
+  .hero-right { display: none; }
+  .content { grid-template-columns: 1fr; }
+  .output-panel { position: static; }
+  .features-inner { grid-template-columns: repeat(2, 1fr); }
+  .tips-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .hero-h1 { letter-spacing: -1.5px; }
+  .platform-grid { grid-template-columns: repeat(3, 1fr); }
+  .features-inner { grid-template-columns: 1fr 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 16px; }
+  .nav-back span { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">
+    <div class="logo-mark">
+      <svg viewBox="0 0 14 14" fill="none"><path d="M2 10L7 4L12 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    Create<span>ly</span>
+  </a>
+  <div class="nav-right">
+    <a class="nav-back" href="index.html">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      <span>All tools</span>
+    </a>
+    <div class="nav-pill"><div class="dot-live"></div> AI Powered</div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      Caption Writer
+    </div>
+    <h1 class="hero-h1">Write captions that<br/><span class="accent-word">actually convert</span></h1>
+    <p class="hero-sub">Describe your post, pick your platform and vibe — AI writes captions your audience can't scroll past.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Captions per run</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label">Platforms</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-label">Tone styles</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-preview preview-shimmer">
+      <div class="preview-platform-row">
+        <div class="preview-platform-dot"></div>
+        <div class="preview-platform-name">Instagram · Casual</div>
+      </div>
+      <div class="preview-caption-lines">
+        <div class="preview-line w100"></div>
+        <div class="preview-line w90"></div>
+        <div class="preview-line w80"></div>
+        <div class="preview-line w65"></div>
+      </div>
+      <div class="preview-tags">
+        <div class="preview-tag t1"></div>
+        <div class="preview-tag t2"></div>
+        <div class="preview-tag t3"></div>
+        <div class="preview-tag t4"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="features-strip">
+  <div class="features-inner">
+    <div class="feat-card">
+      <div class="feat-icon purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+      </div>
+      <div class="feat-text"><h4>Platform-Smart</h4><p>Captions tuned to each platform's style, length & culture</p></div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+      </div>
+      <div class="feat-text"><h4>Save Favourites</h4><p>Bookmark your best captions to a personal shortlist</p></div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon pink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
+      </div>
+      <div class="feat-text"><h4>Vibe Control</h4><p>8 tones from casual and funny to bold and professional</p></div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon amber">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      </div>
+      <div class="feat-text"><h4>Copy Instantly</h4><p>One-click copy any caption, ready to paste anywhere</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  <div class="input-panel">
+    <div class="panel-header">
+      <div class="panel-title">
+        <div class="panel-title-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+        </div>
+        Post details
+      </div>
+      <span class="panel-step">Step 1 of 1</span>
+    </div>
+
+    <div class="panel-body">
+      <div class="field">
+        <label><div class="required-dot"></div> What's your post about?</label>
+        <textarea id="topic" rows="3" placeholder="e.g. My solo trip to Manali — what I packed, what I didn't, and the one thing that saved me..." maxlength="400"></textarea>
+        <div class="char-row">
+          <span class="char-hint">Be specific — it makes captions way better</span>
+          <span class="char-count" id="topicCount">0/400</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label><div class="required-dot"></div> Platform</label>
+        <div class="platform-grid">
+          <div class="ptab active" data-val="Instagram">
+            <div class="ptab-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
+            Instagram
+          </div>
+          <div class="ptab" data-val="X (Twitter)">
+            <div class="ptab-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.737l7.73-8.835L1.254 2.25H8.08l4.258 5.63 5.906-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+            X / Twitter
+          </div>
+          <div class="ptab" data-val="LinkedIn">
+            <div class="ptab-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+            LinkedIn
+          </div>
+          <div class="ptab" data-val="YouTube">
+            <div class="ptab-icon"><svg width="14" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+            YouTube
+          </div>
+          <div class="ptab" data-val="TikTok / Reels">
+            <div class="ptab-icon"><svg width="13" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.15 8.15 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg></div>
+            Reels
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label><div class="required-dot"></div> Tone & vibe</label>
+        <div class="vibe-wrap">
+          <div class="vibe active" data-val="Casual & relatable">😎 Casual</div>
+          <div class="vibe" data-val="Funny & witty">😂 Funny</div>
+          <div class="vibe" data-val="Inspirational & motivating">✨ Inspiring</div>
+          <div class="vibe" data-val="Informative & educational">🧠 Informative</div>
+          <div class="vibe" data-val="Emotional & heartfelt">💛 Emotional</div>
+          <div class="vibe" data-val="Professional & polished">💼 Professional</div>
+          <div class="vibe" data-val="Bold & provocative">🔥 Bold</div>
+          <div class="vibe" data-val="Storytelling">📖 Story</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div class="field">
+          <label>Niche <span class="optional-badge">optional</span></label>
+          <input type="text" id="niche" placeholder="Travel, Fitness, Finance…" />
+        </div>
+        <div class="field">
+          <label>Language <span class="optional-badge">optional</span></label>
+          <input type="text" id="lang" placeholder="English, Hinglish…" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Anything specific? <span class="optional-badge">optional</span></label>
+        <textarea id="extra" rows="2" placeholder="e.g. End with a question, include code SUMMER20, tag @username…" maxlength="200"></textarea>
+      </div>
+
+      <div class="field">
+        <label>How many captions?</label>
+        <div class="count-row">
+          <div class="count-btns">
+            <button class="count-btn" onclick="adjustCount(-1)">−</button>
+            <div class="count-val" id="countVal">5</div>
+            <button class="count-btn" onclick="adjustCount(1)">+</button>
+          </div>
+          <span class="count-label" style="font-size:12px;color:var(--ink-3)">captions (max 8)</span>
+        </div>
+      </div>
+
+      <button class="btn-generate" id="generateBtn" onclick="generateCaptions()">
+        <span class="btn-icon">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </span>
+        Generate captions
+      </button>
+    </div>
+  </div>
+
+  <div class="output-panel">
+    <div class="output-head">
+      <div class="output-title">
+        <div class="output-title-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        Your captions
+      </div>
+      <div class="output-badge hidden" id="outputBadge">0 ready</div>
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">✍️</div>
+      <div class="empty-h">Nothing here yet</div>
+      <p class="empty-p">Fill in your post details and hit Generate — captions will appear here instantly.</p>
+      <div class="empty-hint">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        Takes about 5 seconds
+      </div>
+    </div>
+
+    <div class="loading-state" id="loadingState">
+      <div class="skel-card"><div class="skel-head"><div class="skeleton skel-label"></div></div><div class="skeleton skel-line w100"></div><div class="skeleton skel-line w90"></div><div class="skeleton skel-line w75"></div></div>
+      <div class="skel-card"><div class="skel-head"><div class="skeleton skel-label"></div></div><div class="skeleton skel-line w100"></div><div class="skeleton skel-line w90"></div><div class="skeleton skel-line w60"></div></div>
+      <div class="skel-card"><div class="skel-head"><div class="skeleton skel-label"></div></div><div class="skeleton skel-line w75"></div><div class="skeleton skel-line w100"></div><div class="skeleton skel-line w45"></div></div>
+    </div>
+
+    <div class="error-state" id="errorState">
+      <div class="error-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        <span id="errorMsg">Something went wrong. Please try again.</span>
+      </div>
+    </div>
+
+    <div class="captions-list" id="captionsList"></div>
+
+    <div class="saved-section" id="savedSection">
+      <hr class="saved-divider" />
+      <div class="saved-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        Saved captions
+      </div>
+      <div class="saved-list" id="savedList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="tips-section">
+  <div class="tips-inner">
+    <div class="tips-header">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+      <h3>Pro tips for better captions</h3>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-item"><div class="tip-num">1</div><p class="tip-text">Be specific about your topic — "December trip to Manali" beats "travel post" every time.</p></div>
+      <div class="tip-item"><div class="tip-num">2</div><p class="tip-text">Instagram can go long; X needs to be punchy and under 280 characters. The platform matters.</p></div>
+      <div class="tip-item"><div class="tip-num">3</div><p class="tip-text">Your first line is the hook — if it doesn't grab, people scroll before the rest even loads.</p></div>
+      <div class="tip-item"><div class="tip-num">4</div><p class="tip-text">LinkedIn posts with personal stories get 3× more engagement than plain announcements.</p></div>
+      <div class="tip-item"><div class="tip-num">5</div><p class="tip-text">For Reels, your caption adds context — not a transcript. What does the video leave unsaid?</p></div>
+      <div class="tip-item"><div class="tip-num">6</div><p class="tip-text">Try Hinglish in the language field — Indian audiences connect way more with mixed-language posts.</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CONFIG ──────────────────────────────────────────────────────────
+// Local dev:  http://localhost:3000  (vercel dev command)
+// Production: '' (empty = same origin, Vercel handles routing)
+const API_BASE = '';
+// ────────────────────────────────────────────────────────────────────
+
+let captionCount = 5;
+let savedCaptions = [];
+window._captions = [];
+
+function adjustCount(delta) {
+  captionCount = Math.min(8, Math.max(3, captionCount + delta));
+  document.getElementById('countVal').textContent = captionCount;
+}
+
+document.querySelectorAll('.ptab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+document.querySelectorAll('.vibe').forEach(v => {
+  v.addEventListener('click', function() {
+    document.querySelectorAll('.vibe').forEach(x => x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+const topicEl = document.getElementById('topic');
+topicEl.addEventListener('input', function() {
+  const len = this.value.length;
+  const el = document.getElementById('topicCount');
+  el.textContent = len + '/400';
+  el.classList.toggle('warn', len > 350);
+});
+
+function showState(state) {
+  document.getElementById('emptyState').style.display = state === 'empty' ? '' : 'none';
+  document.getElementById('loadingState').classList.toggle('show', state === 'loading');
+  document.getElementById('errorState').classList.toggle('show', state === 'error');
+  document.getElementById('captionsList').classList.toggle('show', state === 'results');
+  document.getElementById('outputBadge').classList.toggle('hidden', state !== 'results');
+}
+
+function getPlatform() { return document.querySelector('.ptab.active')?.dataset.val || 'Instagram'; }
+function getVibe() { return document.querySelector('.vibe.active')?.dataset.val || 'Casual & relatable'; }
+
+async function generateCaptions() {
+  const topic = topicEl.value.trim();
+  if (!topic) {
+    topicEl.focus();
+    topicEl.style.borderColor = 'var(--pink)';
+    topicEl.style.boxShadow = '0 0 0 3px rgba(232,83,138,0.12)';
+    setTimeout(() => { topicEl.style.borderColor = ''; topicEl.style.boxShadow = ''; }, 1800);
+    return;
+  }
+
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  btn.innerHTML = `<span class="btn-icon" style="animation:spin 0.8s linear infinite;display:inline-flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></span> Writing captions…`;
+  showState('loading');
+
+  try {
+    // ✅ Calls our serverless function — no API key in browser!
+    const response = await fetch(`${API_BASE}/api/generate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        topic,
+        platform: getPlatform(),
+        vibe: getVibe(),
+        niche: document.getElementById('niche').value.trim(),
+        lang: document.getElementById('lang').value.trim(),
+        extra: document.getElementById('extra').value.trim(),
+        count: captionCount
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.error || `Server error ${response.status}`);
+
+    const { captions } = data;
+    if (!captions || captions.length === 0) throw new Error('No captions returned. Please try again.');
+
+    renderCaptions(captions, getPlatform());
+    showState('results');
+    document.getElementById('outputBadge').textContent = captions.length + ' ready';
+
+  } catch (err) {
+    document.getElementById('errorMsg').textContent = err.message || 'Something went wrong.';
+    showState('error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = `<span class="btn-icon"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></span> Generate captions`;
+  }
+}
+
+function renderCaptions(captions, platform) {
+  const list = document.getElementById('captionsList');
+  list.innerHTML = '';
+  window._captions = captions;
+  captions.forEach((text, i) => {
+    const card = document.createElement('div');
+    card.className = 'caption-card';
+    card.style.animationDelay = (i * 0.07) + 's';
+    const charLen = text.length;
+    const isOver = platform === 'X (Twitter)' && charLen > 280;
+    card.innerHTML = `
+      <div class="caption-card-top">
+        <div class="caption-num-row"><span class="caption-num">Option ${i + 1}</span></div>
+        <div class="caption-text">${escapeHtml(text)}</div>
+      </div>
+      <div class="caption-card-bottom">
+        <div class="caption-meta">
+          <span class="caption-chars">${charLen} chars</span>
+          ${isOver ? '<span class="caption-over">Over X limit</span>' : ''}
+        </div>
+        <div class="caption-actions">
+          <button class="btn-sm" onclick="saveCaption(this, ${i})">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            Save
+          </button>
+          <button class="btn-sm" onclick="copyCaption(this, ${i})">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            Copy
+          </button>
+        </div>
+      </div>`;
+    list.appendChild(card);
+  });
+}
+
+function copyCaption(btn, index) {
+  const text = window._captions[index];
+  navigator.clipboard.writeText(text).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+  });
+  btn.classList.add('copied');
+  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="11" height="11"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied!`;
+  setTimeout(() => {
+    btn.classList.remove('copied');
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="11" height="11"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy`;
+  }, 2000);
+}
+
+function saveCaption(btn, index) {
+  const text = window._captions[index];
+  if (savedCaptions.includes(text)) return;
+  savedCaptions.push(text);
+  btn.classList.add('saved');
+  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="var(--pink)" stroke="none" width="11" height="11"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg> Saved`;
+  renderSaved();
+}
+
+function removesaved(index) {
+  savedCaptions.splice(index, 1);
+  renderSaved();
+}
+
+function renderSaved() {
+  const sec = document.getElementById('savedSection');
+  const list = document.getElementById('savedList');
+  if (savedCaptions.length === 0) { sec.classList.remove('show'); return; }
+  sec.classList.add('show');
+  list.innerHTML = '';
+  savedCaptions.forEach((text, i) => {
+    const item = document.createElement('div');
+    item.className = 'saved-item';
+    item.innerHTML = `<span class="saved-item-text">${escapeHtml(text.substring(0, 120))}${text.length > 120 ? '…' : ''}</span>
+      <button class="saved-remove" onclick="removesaved(${i})" title="Remove">×</button>`;
+    list.appendChild(item);
+  });
+}
+
+function escapeHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+(function() {
+  const p = document.querySelector('.hero-preview');
+  if (p) setTimeout(() => p.classList.remove('preview-shimmer'), 2000);
+})();
+</script>
+</body>
+</html>
